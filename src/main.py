@@ -8,7 +8,7 @@ from gan_model import GAN
 
 settings = {
     # Experiment
-    "model_name": "cat_gan_dcgan64_reference_v1",
+    "model_name": "genshin_dcgan64_v1",
     "architecture_version": "dcgan64_reference_v1",
     # Image preparation
     "image_size": 64,
@@ -19,7 +19,7 @@ settings = {
     "generator_leaky": False,
     "discriminator_leaky": True,
     # Training
-    "epochs": 500,
+    "epochs": 5000,
     "batch_size": 128,
     "buffer_size": 60000,
     "learning_rate": 0.0002,
@@ -42,7 +42,9 @@ print(
 
 signal.signal(signal.SIGINT, gan.request_stop)  # Stop training on ctrl C
 
-gan.load_image_directory(Path(r"C:\Users\foste\Downloads\cat image dataset"))
+gan.load_image_directory(
+    Path(r"C:\Users\foste\Downloads\archive\Dataset\Genshin Impact")
+)
 gan.save_training_preview()
 
 # Check the model shapes before training.
